@@ -1,5 +1,4 @@
-import { existsSync, readdirSync, unlinkSync } from "node:fs";
-import path, { dirname } from "node:path";
+import { existsSync, unlinkSync } from "node:fs";
 import globalEnv from "../globalEnv.js";
 
 export const UnixSocketPath = {
