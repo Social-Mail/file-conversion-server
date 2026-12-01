@@ -24,18 +24,10 @@ export const UnixSocketPath = {
                 return;
             }
 
-            const dir = dirname(port);
-
-                    // clear all sockets folder...
-            if(existsSync(dir)) {
-                for(const item of readdirSync(dir, { withFileTypes: true, recursive: true })) {
-                    try {
-                        unlinkSync(path.join(item.parentPath, item.name));
-                    } catch {
-
-                    }
-                }
+            if (existsSync(port)) {
+                unlinkSync(port);
             }
+
         } catch (error) {
             console.error(error);            
         }
