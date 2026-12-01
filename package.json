@@ -1,6 +1,6 @@
 {
   "name": "@social-mail/file-conversion-server",
-  "version": "1.0.143",
+  "version": "1.0.144",
   "description": "## Phase 1",
   "main": "index.js",
   "type": "module",
