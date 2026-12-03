@@ -19,7 +19,7 @@ function BasicAuth() {
 
     const { username, password } = globalEnv.auth.basic;
 
-    const target = Page.prototype;
+    const target = Page;
 
     const prepare = (target[prepareSymbol] ??= []);
 
