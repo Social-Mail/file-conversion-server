@@ -11,6 +11,8 @@ services:
     environment:
       - PORT=80
       - DEBUG=true
+      - FCS_BASIC_AUTH_USERNAME=admin
+      - FCS_BASIC_AUTH_PASSWORD=admin
     ports:
       - "9991:80"
       - "9229:9229"

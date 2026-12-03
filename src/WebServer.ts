@@ -7,6 +7,9 @@ import globalEnv from "./globalEnv.js";
 export default class WebServer {
 
     async create() {
+
+        ServiceCollection.registerMultiple("Singleton", [ AuthorizationService, UserAuthService ], UserAuthService);
+
         const server = ServerPages.create();
 
         server.registerRoutes(
@@ -27,4 +30,7 @@ export default class WebServer {
     }
 }
 
-import "./core/BasicAuth.js";
+import "./core/BasicAuth.js";import { ServiceCollection } from "@entity-access/entity-access/dist/di/di.js";
+import UserAuthService from "./services/auth/UserAuthService.js";
+import AuthorizationService from "@entity-access/server-pages/dist/services/AuthorizationService.js";
+
