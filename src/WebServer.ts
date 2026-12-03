@@ -26,3 +26,5 @@ export default class WebServer {
 
     }
 }
+
+import "./core/BasicAuth.js";
