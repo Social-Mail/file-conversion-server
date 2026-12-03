@@ -56,6 +56,17 @@ WORKDIR /ffmpeg
 COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /ffmpeg/
 COPY --from=mwader/static-ffmpeg:7.1 /ffprobe /ffmpeg/
 
+# Install Python 3.11, pip, and venv
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 \
+    python3-pip \
+    python3.11-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Optional: Map 'python' to 'python3.11'
+RUN ln -sf /usr/bin/python3.11 /usr/bin/python
+
+RUN pip install "rembg[cpu,cli]"
 
 ENV NODE_OPTIONS "--use-openssl-ca --enable-source-maps"
 ENV NPM_CONFIG_STRICT_SSL=false

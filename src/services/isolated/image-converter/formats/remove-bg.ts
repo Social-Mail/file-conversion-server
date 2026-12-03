@@ -1,9 +1,8 @@
 /* eslint-disable no-bitwise */
 
 import sharp, { Sharp } from "sharp";
-import globalEnv from "../../../../globalEnv.js";
-import { readFile } from "fs/promises";
-import { parse } from "path";
+import { readFile, unlink } from "fs/promises";
+import { tempDiskCache } from "../../../../core/tempDiskCache.js";
 
 export default async function (file: { path: string }, ...args: any[]): Promise<Sharp> {
 
@@ -14,10 +13,14 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
     try {
 
         const input = file.path;
-        const url = new URL(`http://${globalEnv.removeBg.rembg.host}:${globalEnv.removeBg.rembg.port}/api/remove`);
+        // const url = new URL(`http://${globalEnv.removeBg.rembg.host}:${globalEnv.removeBg.rembg.port}/api/remove`);
 
-        const body = new FormData();
-        const params = url.searchParams;
+        // const body = new FormData();
+        // const params = url.searchParams;
+
+        const pa = [
+            "i", file.path
+        ];
 
         for(let i=0;i<args.length;i+=2) {
             const key = args[i];
@@ -29,16 +32,15 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
                 v = JSON.parse(v);
             }
             switch(key) {
-                case "bgc":
-                case "extras":
-                    params.set(key, v );
-                    break;
                 case "height":
                     size.fit = "cover";
                     size.height = Number(v);
                     break;
+                case "model":
+                    pa.push("m", v);
+                    break;
                 default:
-                    body.append(key, v);
+                    pa.push(key, v);
                     break;
             }
         }
@@ -46,24 +48,27 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
         let buffer = await readFile(input);
 
         if (size.fit) {
-            buffer = Buffer.from(await sharp(buffer)
+            await unlink(input);
+            await sharp(buffer)
                 .resize(size)
                 .toFormat("jpeg")
-                .toBuffer());
+                .toFile(input);
         }
 
-        const { base: fileName } = parse(file.path);
+        await using output = tempDiskCache.createTempFile("output.png");
+        pa.push(output.path);
+        // const { base: fileName } = parse(file.path);
 
-        body.append("file", new File([ buffer], fileName ))
+        // body.append("file", new File([ buffer], fileName ))
 
-        const r = await fetch(url, {
-            method: "POST",
-            body
-        });
+        // const r = await fetch(url, {
+        //     method: "POST",
+        //     body
+        // });
 
-        const output = await r.arrayBuffer();
-
-        return await sharp(output);
+        // const output = await r.arrayBuffer();
+        buffer = await output.readAsBuffer();
+        return await sharp(buffer);
     } catch (e) {
         console.log(e.stack ?? e);
         const err = `${JSON.stringify(size)}\n${e.stack ? e.stack : e}`;
