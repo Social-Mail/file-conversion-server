@@ -3,6 +3,7 @@
 import sharp, { Sharp } from "sharp";
 import { readFile, unlink } from "fs/promises";
 import { tempDiskCache } from "../../../../core/tempDiskCache.js";
+import { spawnPromise } from "../../../../core/spawnPromise.js";
 
 export default async function (file: { path: string }, ...args: any[]): Promise<Sharp> {
 
@@ -67,6 +68,9 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
         // });
 
         // const output = await r.arrayBuffer();
+
+        await spawnPromise("rembg", pa, { logCommand: true, logData: true, logError: true });
+
         buffer = await output.readAsBuffer();
         return await sharp(buffer);
     } catch (e) {

@@ -31,7 +31,13 @@ export default class extends Page {
                             </fieldset>
                             <button type="submit">Go</button>
                         </form>
-                        <form action="/convert/pdf/output.pdf" method="get" target="_blank">
+                        <form action="/convert/remove-bg/face-circle.png" method="get" target="_blank">
+                            <fieldset>
+                                <legend>Remove BG</legend>
+                                <input name="sourceUrl" value="https://github.com/Social-Mail/file-conversion-server/raw/refs/heads/main/test/samples/sample.jpg"/>
+                            </fieldset>
+                            <button type="submit">Go</button>
+                        </form>                        <form action="/convert/pdf/output.pdf" method="get" target="_blank">
                             <fieldset>
                                 <legend>PDF</legend>
                                 <input name="sourceUrl" value="https://github.com/Social-Mail/file-conversion-server/raw/refs/heads/main/test/samples/sample.xls"/>

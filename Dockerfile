@@ -57,16 +57,19 @@ COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /ffmpeg/
 COPY --from=mwader/static-ffmpeg:7.1 /ffprobe /ffmpeg/
 
 # Install Python 3.11, pip, and venv
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3.11 \
-    python3-pip \
-    python3.11-venv \
-    && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-# Optional: Map 'python' to 'python3.11'
-RUN ln -sf /usr/bin/python3.11 /usr/bin/python
+# Install Python 3.11 and create a virtual environment
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
+RUN uv venv --python 3.11 --seed /opt/venv
 RUN pip install "rembg[cpu,cli]"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
 
 ENV NODE_OPTIONS "--use-openssl-ca --enable-source-maps"
 ENV NPM_CONFIG_STRICT_SSL=false
