@@ -20,8 +20,10 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
         // const params = url.searchParams;
 
         const pa = [
-            "i", file.path
+            "i"
         ];
+
+        let m = "u2net_human_seg";
 
         for(let i=0;i<args.length;i+=2) {
             const key = args[i];
@@ -38,13 +40,16 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
                     size.height = Number(v);
                     break;
                 case "model":
-                    pa.push("m", v);
+                    // pa.push("m", v);
+                    m = v;
                     break;
                 default:
                     pa.push(key, v);
                     break;
             }
         }
+        
+        pa.push("-m", m);
 
         let buffer = await readFile(input);
 
@@ -57,7 +62,7 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
         }
 
         await using output = tempDiskCache.createTempFile("output.png");
-        pa.push(output.path);
+        pa.push(input, output.path);
         // const { base: fileName } = parse(file.path);
 
         // body.append("file", new File([ buffer], fileName ))
@@ -69,7 +74,7 @@ export default async function (file: { path: string }, ...args: any[]): Promise<
 
         // const output = await r.arrayBuffer();
 
-        await spawnPromise("rembg", pa, { logCommand: true, logData: true, logError: true });
+        await spawnPromise("/opt/venv/bin/rembg", pa, { logCommand: true, logData: true, logError: true });
 
         buffer = await output.readAsBuffer();
         return await sharp(buffer);
