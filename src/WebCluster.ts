@@ -15,7 +15,11 @@ export default class WebCluster extends ClusterInstance<typeof WebServer> {
         c.run(arg);
     }
 
-    protected async runPrimary(): Promise<void> {
+    protected async runPrimary(arg: any) {
+        // do nothing
+    }    
+
+    protected async setupPrimary(): Promise<void> {
 
         UnixSocketPath.clearSockets();
         const workers = [] as RecycledWorker[];
