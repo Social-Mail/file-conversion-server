@@ -50,3 +50,12 @@ export class JobFolder {
     }
 
 }
+
+const _dataFolder = new BaseDiskCache({
+    root: "/data",
+    keepTTLSeconds: 4 * 60 * 60,
+    minSize: FileSize.parse("20gb"),
+    maxAge: 1
+});
+
+_dataFolder.clear();
