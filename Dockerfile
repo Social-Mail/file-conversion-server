@@ -92,7 +92,6 @@ VOLUME [ "/data" ]
 ENV HOST=0.0.0.0
 ENV SELF_HOST=true
 ENV PORT=8484
-ENV NODE_TLS_REJECT_UNAUTHORIZED=0
 EXPOSE 8484
 ENTRYPOINT ["/bin/tini", "--" , "npm", "start"]
 
