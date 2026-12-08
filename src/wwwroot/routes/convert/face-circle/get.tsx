@@ -1,4 +1,3 @@
-import LockFile from "../../../../core/LockFile.js";
 import BaseConverterPage, { IConvertParams } from "../BaseConverterPage.js";
 import Inject from "@entity-access/entity-access/dist/di/di.js";
 import ImageConverterService from "../../../../services/image-converter/ImageConverterService.js";
