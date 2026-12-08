@@ -1,13 +1,13 @@
 # 🟩 SWAPPED: Moving from node:24-alpine to node:24-slim for full native library support
-FROM node:22-slim
+FROM node:22-trixie-slim
 
-RUN echo "deb http://deb.debian.org/debian bookworm contrib non-free" > /etc/apt/sources.list.d/contrib.list \
-    && echo "deb http://deb.debian.org/debian bookworm-updates contrib non-free" >> /etc/apt/sources.list.d/contrib.list \
-    && echo "deb http://security.debian.org/debian-security bookworm-security contrib non-free" >> /etc/apt/sources.list.d/contrib.list
+FROM node:22-trixie-slim
+
+RUN sed -i 's/Components: main/Components: main contrib non-free non-free-firmware/g' /etc/apt/sources.list.d/debian.sources
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     tini \
-    openjdk-17-jre-headless \
+    default-jre-headless \
     openssl \
     ca-certificates \
     bash \
@@ -50,11 +50,22 @@ ENV NO_UPDATE_NOTIFIER=true \
     PYTHONUNBUFFERED=1
 WORKDIR ${APP_ROOT}
 
-# FFmpeg layer compilation from multi-stage build (Kept exactly as you had it)
-RUN mkdir -p /ffmpeg/
-WORKDIR /ffmpeg
-COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /ffmpeg/
-COPY --from=mwader/static-ffmpeg:7.1 /ffprobe /ffmpeg/
+# # FFmpeg layer compilation from multi-stage build (Kept exactly as you had it)
+# WORKDIR /ffmpeg
+# COPY --from=mwader/static-ffmpeg:7.1 /ffmpeg /ffmpeg/
+# COPY --from=mwader/static-ffmpeg:7.1 /ffprobe /ffmpeg/
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    vainfo \
+    intel-media-va-driver-non-free \
+    mesa-va-drivers \
+    libva-drm2 \
+    libva2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /ffmpeg \
+    && ln -s /usr/bin/ffmpeg /ffmpeg/ffmpeg \
+    && ln -s /usr/bin/ffprobe /ffmpeg/ffprobe
 
 # Install Python 3.11, pip, and venv
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
