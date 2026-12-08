@@ -28,6 +28,13 @@ export const downloadFileToTemp = async (url: string) => {
     return input;
 }
 
+const _dataFolder = new BaseDiskCache({
+    root: globalEnv.jobsFolder,
+    keepTTLSeconds: 4 * 60 * 60,
+    minSize: FileSize.parse("20gb"),
+    maxAge: 1
+});
+
 export class JobFolder {
 
     static create() {
@@ -35,7 +42,8 @@ export class JobFolder {
     }
 
     static from(id: string) {
-        const folder = globalEnv.jobsFolder + "/" + id;
+        // @ts-expect-error private
+        const folder = _dataFolder.root + "/" + id;
         ensureDir(folder);
         return new JobFolder(id, folder);
     }
@@ -51,11 +59,3 @@ export class JobFolder {
 
 }
 
-const _dataFolder = new BaseDiskCache({
-    root: globalEnv.jobsFolder,
-    keepTTLSeconds: 4 * 60 * 60,
-    minSize: FileSize.parse("20gb"),
-    maxAge: 1
-});
-
-_dataFolder.clear();
