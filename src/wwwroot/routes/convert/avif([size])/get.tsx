@@ -1,5 +1,4 @@
 import { Route } from "@entity-access/server-pages/dist/core/Route.js";
-import LockFile from "../../../../core/LockFile.js";
 import { spawnPromise } from "../../../../core/spawnPromise.js";
 import BaseConverterPage, { IConvertParams } from "../BaseConverterPage.js";
 import { spawnSync } from "node:child_process";
@@ -15,7 +14,7 @@ export default class extends BaseConverterPage {
         args
     }: IConvertParams) {
 
-        using _lock = await LockFile.lock("video-conversion");
+        using _lock = await this.processLock("video");
 
         const { size } = this;
 

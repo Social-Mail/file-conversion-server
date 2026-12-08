@@ -1,5 +1,4 @@
 import { contentFolder } from "../../../../core/ImagesFolder.js";
-import LockFile from "../../../../core/LockFile.js";
 import { spawnPromise } from "../../../../core/spawnPromise.js";
 import BaseConverterPage, { IConvertParams } from "../BaseConverterPage.js";
 
@@ -18,7 +17,7 @@ export default class extends BaseConverterPage {
             throw new Error("Not an audio or video file");
         }
 
-        using _lock = await LockFile.lock("video-conversion");
+        using _lock = await this.processLock("video");
 
         const fontFile = contentFolder.file("fonts", "roboto", "RobotizationMono-Regular.ttf");
 

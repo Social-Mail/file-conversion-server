@@ -18,7 +18,7 @@ export default class extends BaseConverterPage {
         args
     }: IConvertParams) {
 
-        using _lock = await LockFile.lock("face-circle");
+        using _lock = await this.processLock("face-circle");
 
         const image = await this.ics.getImage(input);
 

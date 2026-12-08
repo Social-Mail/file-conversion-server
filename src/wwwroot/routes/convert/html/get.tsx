@@ -1,4 +1,3 @@
-import LockFile from "../../../../core/LockFile.js";
 import { Convert } from "../../../../services/convert/Convert.js";
 import PdfDoc from "../../../../services/extract/pdf/PdfDoc.js";
 import BaseConverterPage, { IConvertParams } from "../BaseConverterPage.js";
@@ -11,7 +10,7 @@ export default class extends BaseConverterPage {
         args
     }: IConvertParams) {
 
-        using _lock = await LockFile.lock("html-conversion");
+        using _lock = await this.processLock("html");
         if (/html/i.test(input.contentType) || /\.html$/i.test(input.fileName)) {
             return input;
         }

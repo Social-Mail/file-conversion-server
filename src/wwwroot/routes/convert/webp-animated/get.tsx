@@ -1,4 +1,3 @@
-import LockFile from "../../../../core/LockFile.js";
 import { spawnPromise } from "../../../../core/spawnPromise.js";
 import BaseConverterPage, { IConvertParams } from "../BaseConverterPage.js";
 
@@ -10,7 +9,7 @@ export default class extends BaseConverterPage {
         args
     }: IConvertParams) {
 
-        using _lock = await LockFile.lock("video-conversion");
+        using _lock = await this.processLock("video");
 
         await spawnPromise("/ffmpeg/ffmpeg", [
             "-i",

@@ -9,6 +9,7 @@ import debugLog from "../../../debugLog.js";
 import FileConversionService from "../../../services/convert/FileConversionService.js";
 import EntityAccessError from "@entity-access/entity-access/dist/common/EntityAccessError.js";
 import { rename } from "fs/promises";
+import LockFile from "../../../core/LockFile.js";
 
 export interface IConvertParams {
     input: LocalFile;
@@ -98,5 +99,9 @@ export default abstract class BaseConverterPage extends Page {
                 headers: CORS.allowAll
             },
         );
+    }
+
+    protected processLock(name = "file") {
+        return LockFile.lock(`${name}-conversion-${process.pid}`);
     }
 } 
