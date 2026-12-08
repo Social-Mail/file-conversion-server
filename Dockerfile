@@ -93,6 +93,9 @@ ENV HOST=0.0.0.0
 ENV SELF_HOST=true
 ENV PORT=8484
 EXPOSE 8484
+# Following line is needed to install tensor flow
+ENV NODE_TLS_REJECT_UNAUTHORIZED=0
+
 ENTRYPOINT ["/bin/tini", "--" , "npm", "start"]
 
 # Run Server Configuration
