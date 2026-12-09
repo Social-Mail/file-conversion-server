@@ -1,12 +1,10 @@
-import { availableParallelism } from 'os';
 import WebServer from './WebServer.js';
 import ClusterInstance, { RecycledWorker } from "@entity-access/server-pages/dist/ClusterInstance.js";
 import sleep from './core/sleep.js';
 import { UnixSocketPath } from './core/UnixSocketPath.js';
+import { maxParallelism } from './core/maxParallelism.js';
 
-const numCPUs = process.env.SOCIAL_MAIL_CLUSTER_WORKERS
-            ? Number(process.env.SOCIAL_MAIL_CLUSTER_WORKERS)
-            : availableParallelism();
+const numCPUs = maxParallelism;
 
 export default class WebCluster extends ClusterInstance<typeof WebServer> {
 

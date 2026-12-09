@@ -3,10 +3,10 @@ import { LocalFile } from "@entity-access/server-pages/dist/core/LocalFile.js";
 import { copyFile } from "fs/promises";
 import { Convert } from "../convert/Convert.js";
 import PdfDoc from "./pdf/PdfDoc.js";
-import LockFile from "../../core/LockFile.js";
 import { tempDiskCache } from "../../core/tempDiskCache.js";
 import IsolatedProcess from "../isolated/IsolatedProcess.js";
 import { FileType } from "../../core/FileType.js";
+import acquireRenewingSlot from "../../core/acquireRenewingSlot.js";
 
 export class Extract {
 
@@ -51,7 +51,7 @@ export class Extract {
             return;
         }
 
-        using _lock = await LockFile.lock("extract-worker-lock");
+        using _lock = await acquireRenewingSlot("extract-worker-lock", 4);
 
         return await IsolatedProcess.extractText({
             input: {

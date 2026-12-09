@@ -1,7 +1,7 @@
 import Inject, { RegisterScoped } from "@entity-access/entity-access/dist/di/di.js";
 import { LocalFile } from "@entity-access/server-pages/dist/core/LocalFile.js";
 import ImageConverterService from "../image-converter/ImageConverterService.js";
-import LockFile from "../../core/LockFile.js";
+import acquireRenewingSlot from "../../core/acquireRenewingSlot.js";
 
 interface IDownloadConvertedFile {
     input: LocalFile;
@@ -29,7 +29,7 @@ export default class FileConversionService {
         // transform here...
         if (/^(size|jpg|png|webp|gif|face\-circle|remove-bg|max|avif)\(?/i.test(type)) {
             // resize...
-            using _lock = await LockFile.lock("image-conversion-" + process.pid);
+            using _lock = await acquireRenewingSlot("image-conversion");
             return await this.ics.transform(type, file, fileName );
         }
 
