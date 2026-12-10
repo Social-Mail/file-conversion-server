@@ -37,8 +37,8 @@ const _dataFolder = new BaseDiskCache({
 
 export class JobFolder {
 
-    static create() {
-        return JobFolder.from(randomUUID());
+    static create(prefix) {
+        return JobFolder.from(prefix + "-" + randomUUID());
     }
 
     static from(id: string) {

@@ -5,6 +5,7 @@ import globalEnv from "../../../../../../globalEnv.js";
 import ServerLogger from "@entity-access/server-pages/dist/core/ServerLogger.js";
 import { Route } from "@entity-access/server-pages/dist/core/Route.js";
 import { Query } from "@entity-access/server-pages/dist/core/Query.js";
+import { hash } from "node:crypto";
 
 let dispatcher: Dispatcher;
 
@@ -28,7 +29,9 @@ export default class extends Page {
             outputFileName
         }));
 
-        const job = await JobFolder.create();
+        const prefix = hash("sha256", this.url, "hex");
+
+        const job = await JobFolder.create(prefix);
         const output = job.get(outputFileName);
 
         const id = job.id;
